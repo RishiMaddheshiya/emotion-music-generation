@@ -10,5 +10,5 @@
 | 7b | High arousal scores above low arousal | high-arousal requests +0.17, low-arousal requests -0.33 | PASS |
 | 7c | Mood right above chance, note judge | 49/80 right (61%), chance is 25% | PASS |
 | 8 | Listeners recognise moods | 5/8 right from 1 listener(s), chance is 25% | PASS |
-| 9 | Both Streamlit tabs work | check on the PC | MANUAL |
-| 10 | GitHub repo with samples and video link | check on GitHub | MANUAL |
+| 9 | Generate and Analyse work in the Streamlit app | confirmed by the author on a Windows PC | PASS |
+| 10 | GitHub repo with samples and video link | samples for all four moods are in the repo, the video link is not added yet | PENDING |
