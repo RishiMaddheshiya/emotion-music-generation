@@ -7,6 +7,8 @@ This project places music on the arousal (energy) and valence (positivity) plane
 
 **Demo video:** ADD_VIDEO_LINK_HERE
 
+![The app's overview page](docs/app_overview.png)
+
 ## Architecture
 
 ```mermaid
