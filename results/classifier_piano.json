@@ -1,0 +1,31 @@
+{
+  "accepted": true,
+  "piano_validation_mood_right": [
+    0.23275862068965517,
+    0.7327586206896551
+  ],
+  "old": {
+    "deam_test_rmse": [
+      0.175939679145813,
+      0.1891598105430603
+    ],
+    "generated_right": {
+      "happy": 0,
+      "tense": 0,
+      "sad": 20,
+      "calm": 0
+    }
+  },
+  "new": {
+    "deam_test_rmse": [
+      0.1828405112028122,
+      0.20467177033424377
+    ],
+    "generated_right": {
+      "happy": 12,
+      "tense": 10,
+      "sad": 10,
+      "calm": 19
+    }
+  }
+}

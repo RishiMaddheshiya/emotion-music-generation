@@ -131,8 +131,8 @@ def analyse_tab(problems):
             ("Mood", result["mood"])]):
         column.metric(label, value)
     show(plane_figure(result["arousal"], result["valence"]), width="content")
-    st.caption("The classifier learned from full songs. It hears solo piano, including the clips "
-               "made in the other tab, as sad almost every time.")
+    st.caption("The classifier learned from full songs and piano. Moods near the centre lines are "
+               "uncertain, and other solo instruments may be misjudged.")
 
 
 st.title("Emotion Music Studio")

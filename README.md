@@ -27,25 +27,35 @@ flowchart LR
 
 | | RMSE | R² | Pearson |
 |---|---|---|---|
-| Arousal, CNN | **0.176** | 0.614 | 0.788 |
+| Arousal, final CNN | **0.183** | 0.583 | 0.769 |
 | Arousal, always predict the training mean | 0.285 | -0.013 | n/a |
-| Valence, CNN | **0.189** | 0.358 | 0.629 |
+| Valence, final CNN | **0.205** | 0.249 | 0.617 |
 | Valence, always predict the training mean | 0.240 | -0.030 | n/a |
 
 A CNN + LSTM was also trained. It did not beat the CNN on validation, so the smaller CNN was kept. This was tested with one random seed.
+
+The first CNN learned only from full songs and labelled real piano clips as sad or calm, whatever their mood. It was then trained further on DEAM plus piano clips rendered from EMOPIA:
+
+| | First CNN (DEAM only) | Final CNN (DEAM + piano) |
+|---|---|---|
+| Arousal RMSE on DEAM test songs | **0.176** | 0.183 |
+| Valence RMSE on DEAM test songs | **0.189** | 0.205 |
+| Mood right on real piano validation clips | 27/116 (23%) | **85/116 (73%)** |
+
+It is slightly worse on full songs and much better on piano. The choice was made on validation data. Generated clips were never used for training or for choosing the model.
 
 ### Music generator (20 clips per mood)
 
 | Judge | Real EMOPIA clips | Generated clips |
 |---|---|---|
 | Note-based judge (speed, strength, pitch, note length, major or minor) | 82/116 (71%) | **49/80 (61%)** |
-| Our DEAM classifier | 27/116 (23%) | 20/80 (25%) |
+| Our final classifier (listens to the audio) | 85/116 (73%) | **51/80 (64%)** |
 
-Guessing at random gives 25%. No generated clip contained a run of 16 notes found in the training data, even after transposing.
+Guessing at random gives 25%. Clips requested with high arousal scored +0.17 on average, and those with low arousal scored -0.33. No generated clip contained a run of 16 notes found in the training data, even after transposing.
 
 ### What did not work
 
-A Conditional VAE on spectrograms was tried first. Its clips sounded like noise, and our classifier matched the target mood for only 20 of 80 clips. It had mostly tied mood to loudness, and its spectrograms were blurred. The code is kept in `src/cvae.py`, `src/train_cvae.py` and `src/generate.py`.
+A Conditional VAE on spectrograms was tried first. Its clips sounded like noise, and the first classifier matched the target mood for only 20 of 80 clips. It had mostly tied mood to loudness, and its spectrograms were blurred. The code is kept in `src/cvae.py`, `src/train_cvae.py` and `src/generate.py`.
 
 ## Sample clips
 
@@ -76,6 +86,8 @@ python src/evaluate_classifier.py
 python src/midi_data.py             # EMOPIA to tokens
 python src/train_music.py
 python src/evaluate_music.py
+python src/train_classifier_piano.py # teaches the classifier piano as well
+python src/evaluate_classifier.py
 python verify_project.py            # final checks
 ```
 
@@ -83,10 +95,12 @@ Training resumes from the last checkpoint if Colab disconnects.
 
 ## Limitations
 
-- **The classifier fails on solo piano.** It learned from full songs and labels most synthesised piano clips as sad, including real human pieces. It cannot be used to prove the mood of our generated clips.
+- **The mood scores are not fully independent.** The generator, the classifier and the note-based judge all learned from EMOPIA, so their agreement does not replace human listeners.
+- **The classifier may misjudge other solo instruments.** It has learned only full songs and synthesised piano.
+- **Piano training labels are approximate.** EMOPIA gives only a quadrant, so every clip was given arousal and valence of plus or minus 0.35.
 - **The sliders choose one of four moods.** EMOPIA labels only the quadrant, so arousal 0.6 and 0.9 give the same kind of music.
 - **Valence is harder than arousal.** It depends on harmony, melody and lyrics, which a spectrogram shows less directly.
-- **Sad is the weakest mood** for the note-based judge, with 9 of 20 clips right.
+- **Tense and sad are the weakest moods** for the classifier, with 10 of 20 clips right each.
 - **Happy and tense clips are busier than real ones,** at about 13 notes per second against 9.
 - **58 DEAM songs were left out.** They are full-length, but this copy gives them only 30 seconds of labels with unclear timing.
 - **The piano sound is a simple synthesiser,** not a recorded piano.
