@@ -1,0 +1,13 @@
+seed: 42
+dataset: Rehead/DEAM_continuous_annotations
+sample_rate: 22050
+n_fft: 2048
+hop_length: 512
+n_mels: 128
+segment_frames: 256
+label_hz: 2
+label_start_seconds: 15
+label_seconds: 30
+max_song_id: 2000   # ids above 2000 are full-length songs with unclear label timing
+val_fraction: 0.1
+test_fraction: 0.1

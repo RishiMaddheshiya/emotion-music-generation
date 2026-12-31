@@ -1,0 +1,8 @@
+cache/
+checkpoints/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+results/music_clips/
+results/cvae_clips/
+results/answer_key*.json
