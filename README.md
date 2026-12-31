@@ -55,6 +55,10 @@ It is slightly worse on full songs and much better on piano. The choice was made
 
 Guessing at random gives 25%. Clips requested with high arousal scored +0.17 on average, and those with low arousal scored -0.33. No generated clip contained a run of 16 notes found in the training data, even after transposing.
 
+### Blind listening test
+
+One listener, the project author, heard 8 generated clips (2 per mood, shuffled, labels hidden) and named the mood of **5 of 8** correctly. Guessing would give about 2. Two of the three mistakes swapped calm and sad, and one heard a tense clip as calm. This is a very small test, so more listeners are needed for a firm conclusion.
+
 ### What did not work
 
 A Conditional VAE on spectrograms was tried first. Its clips sounded like noise, and the first classifier matched the target mood for only 20 of 80 clips. It had mostly tied mood to loudness, and its spectrograms were blurred. The code is kept in `src/cvae.py`, `src/train_cvae.py` and `src/generate.py`.
